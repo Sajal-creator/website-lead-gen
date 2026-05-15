@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Gen Pipeline — Indore</title>
+<style>
+:root { --bg: #0d1117; --bg2: #161b22; --bg3: #1c2333; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --green: #3fb950; --red: #f85149; --yellow: #d29922; --blue: #58a6ff; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:20px; }
+.container { max-width:1400px; margin:0 auto; }
+
+/* Header */
+.header { background:linear-gradient(135deg,#1a2332 0%,#0d1117 100%); border:1px solid var(--border); border-radius:16px; padding:30px 40px; margin-bottom:24px; position:relative; overflow:hidden; }
+.header::before { content:''; position:absolute; top:-50%; right:-20%; width:400px; height:400px; background:radial-gradient(circle,rgba(88,166,255,0.05) 0%,transparent 70%); pointer-events:none; }
+.header h1 { font-size:28px; font-weight:700; margin-bottom:4px; }
+.header h1 span { background:linear-gradient(135deg,var(--blue),var(--green)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.header .subtitle { color:var(--text2); font-size:14px; }
+.header .run-time { color:var(--text2); font-size:13px; margin-top:8px; }
+
+/* Stats */
+.stats-bar { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:16px; margin-bottom:24px; }
+.stat-card { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:20px; text-align:center; }
+.stat-card .stat-value { font-size:32px; font-weight:700; line-height:1; }
+.stat-card .stat-label { color:var(--text2); font-size:12px; text-transform:uppercase; letter-spacing:0.5px; margin-top:6px; }
+.stat-card.total .stat-value { color:var(--blue); }
+.stat-card.no-site .stat-value { color:var(--red); }
+.stat-card.has-site .stat-value { color:var(--green); }
+.stat-card.revenue .stat-value { color:var(--yellow); font-size:24px; }
+
+/* Chart Row */
+.chart-row { display:flex; gap:24px; margin-bottom:24px; flex-wrap:wrap; }
+.chart-container { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:24px; flex:1; min-width:280px; display:flex; align-items:center; gap:24px; }
+.donut { position:relative; width:140px; height:140px; flex-shrink:0; }
+.donut svg { transform:rotate(-90deg); }
+.donut-center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
+.donut-center .num { font-size:28px; font-weight:700; }
+.donut-center .lbl { font-size:11px; color:var(--text2); }
+.chart-legend { display:flex; flex-direction:column; gap:6px; }
+.legend-item { display:flex; align-items:center; gap:8px; font-size:13px; }
+.legend-dot { width:12px; height:12px; border-radius:3px; flex-shrink:0; }
+
+/* Filters */
+.filters { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin-bottom:24px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.filters label { font-size:13px; color:var(--text2); }
+.filters select, .filters input { background:var(--bg3); border:1px solid var(--border); color:var(--text); padding:8px 12px; border-radius:8px; font-size:13px; outline:none; }
+.filters select:focus, .filters input:focus { border-color:var(--blue); }
+.filters input { flex:1; min-width:200px; }
+.filter-count { font-size:13px; color:var(--text2); margin-left:auto; }
+
+/* Lead Grid */
+.leads-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px; }
+.lead-card { background:var(--card-bg,#161b22); border:1px solid var(--border); border-radius:12px; padding:20px; transition:transform 0.2s,box-shadow 0.2s; position:relative; overflow:hidden; }
+.lead-card:hover { transform:translateY(-2px); box-shadow:0 4px 20px rgba(0,0,0,0.3); }
+.lead-card.card-no { border-left:3px solid var(--red); }
+.lead-card.card-yes { border-left:3px solid var(--green); }
+.card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.lead-num { font-size:12px; color:var(--text2); font-weight:600; }
+.badge { font-size:11px; padding:3px 10px; border-radius:20px; font-weight:600; letter-spacing:0.3px; }
+.badge-no { background:rgba(248,81,73,0.15); color:var(--red); }
+.badge-yes { background:rgba(63,185,80,0.15); color:var(--green); }
+.opp-badge { background:rgba(210,153,34,0.15); color:var(--yellow); font-size:10px; padding:2px 8px; border-radius:20px; font-weight:700; }
+.lead-name { font-size:16px; font-weight:600; margin-bottom:8px; }
+.lead-meta { display:flex; flex-direction:column; gap:4px; margin-bottom:10px; font-size:13px; color:var(--text2); }
+.lead-url-section { margin-bottom:10px; }
+.lead-url { color:var(--blue); text-decoration:none; word-break:break-all; font-size:13px; }
+.lead-url:hover { text-decoration:underline; }
+.no-url { color:var(--text2); font-size:12px; font-style:italic; }
+.conf-bar { margin-bottom:10px; }
+.conf-label { font-size:11px; color:var(--text2); margin-bottom:4px; }
+.conf-track { height:4px; background:var(--bg3); border-radius:4px; overflow:hidden; }
+.conf-fill { height:100%; border-radius:4px; }
+.lead-notes { font-size:12px; color:var(--text2); font-style:italic; }
+.empty-state { text-align:center; padding:80px 20px; color:var(--text2); display:none; }
+@media (max-width:600px) { .header { padding:20px; } .header h1 { font-size:22px; } .stats-bar { grid-template-columns:repeat(2,1fr); } .leads-grid { grid-template-columns:1fr; } .chart-container { flex-direction:column; text-align:center; } .filters { flex-direction:column; } .filters input { min-width:auto; width:100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+    <h1>🔍 <span>Lead Gen Pipeline</span></h1>
+    <div class="subtitle">📍 Indore, Madhya Pradesh — Website Lead Generation Dashboard</div>
+    <div class="run-time">🕐 Generated: May 15, 2026 at 14:39</div>
+</div>
+
+<div class="stats-bar">
+    <div class="stat-card total"><div class="stat-value">19</div><div class="stat-label">Total Leads</div></div>
+    <div class="stat-card no-site"><div class="stat-value">14</div><div class="stat-label">No Website</div></div>
+    <div class="stat-card has-site"><div class="stat-value">5</div><div class="stat-label">Has Website</div></div>
+    <div class="stat-card revenue"><div class="stat-value">210000</div><div class="stat-label">Est. Revenue (₹/lead)</div></div>
+</div>
+
+<div class="chart-row">
+    <div class="chart-container">
+        <div class="donut">
+            <svg width="140" height="140" viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="55" fill="none" stroke="#1c2333" stroke-width="18"/>
+                <circle cx="70" cy="70" r="55" fill="none" stroke="#f85149" stroke-width="18" stroke-dasharray="256.0 90.0" stroke-dashoffset="0" stroke-linecap="round"/><circle cx="70" cy="70" r="55" fill="none" stroke="#3fb950" stroke-width="18" stroke-dasharray="90.0 256.0" stroke-dashoffset="-256.0" stroke-linecap="round"/>
+            </svg>
+            <div class="donut-center"><div class="num">19</div><div class="lbl">Total</div></div>
+        </div>
+        <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div> No Website (14)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> Has Website (5)</div>
+        </div>
+    </div>
+    <div class="chart-container">
+        <div style="flex:1">
+            <div style="font-size:14px;font-weight:600;margin-bottom:12px">📊 Categories (7)</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;min-width:100px;color:#8b949e">Restaurant</span>
+        <div style="flex:1;height:6px;background:#1c2333;border-radius:4px;overflow:hidden">
+            <div style="width:26%;height:100%;background:#58a6ff;border-radius:4px"></div>
+        </div>
+        <span style="font-size:12px;min-width:25px;text-align:right;color:#e6edf3">5</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;min-width:100px;color:#8b949e">Healthcare</span>
+        <div style="flex:1;height:6px;background:#1c2333;border-radius:4px;overflow:hidden">
+            <div style="width:26%;height:100%;background:#58a6ff;border-radius:4px"></div>
+        </div>
+        <span style="font-size:12px;min-width:25px;text-align:right;color:#e6edf3">5</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;min-width:100px;color:#8b949e">Spa</span>
+        <div style="flex:1;height:6px;background:#1c2333;border-radius:4px;overflow:hidden">
+            <div style="width:16%;height:100%;background:#58a6ff;border-radius:4px"></div>
+        </div>
+        <span style="font-size:12px;min-width:25px;text-align:right;color:#e6edf3">3</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;min-width:100px;color:#8b949e">Fitness</span>
+        <div style="flex:1;height:6px;background:#1c2333;border-radius:4px;overflow:hidden">
+            <div style="width:11%;height:100%;background:#58a6ff;border-radius:4px"></div>
+        </div>
+        <span style="font-size:12px;min-width:25px;text-align:right;color:#e6edf3">2</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;min-width:100px;color:#8b949e">Hotel</span>
+        <div style="flex:1;height:6px;background:#1c2333;border-radius:4px;overflow:hidden">
+            <div style="width:11%;height:100%;background:#58a6ff;border-radius:4px"></div>
+        </div>
+        <span style="font-size:12px;min-width:25px;text-align:right;color:#e6edf3">2</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;min-width:100px;color:#8b949e">Fashion</span>
+        <div style="flex:1;height:6px;background:#1c2333;border-radius:4px;overflow:hidden">
+            <div style="width:5%;height:100%;background:#58a6ff;border-radius:4px"></div>
+        </div>
+        <span style="font-size:12px;min-width:25px;text-align:right;color:#e6edf3">1</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;min-width:100px;color:#8b949e">Education</span>
+        <div style="flex:1;height:6px;background:#1c2333;border-radius:4px;overflow:hidden">
+            <div style="width:5%;height:100%;background:#58a6ff;border-radius:4px"></div>
+        </div>
+        <span style="font-size:12px;min-width:25px;text-align:right;color:#e6edf3">1</span>
+    </div></div>
+        </div>
+    </div>
+</div>
+
+<div class="filters">
+    <label>🏷️ Category:</label>
+    <select id="catFilter" onchange="applyFilters()">
+        <option value="all">All Categories</option>
+        <option value="education">Education (1)</option><option value="fashion">Fashion (1)</option><option value="fitness">Fitness (2)</option><option value="healthcare">Healthcare (5)</option><option value="hotel">Hotel (2)</option><option value="restaurant">Restaurant (5)</option><option value="spa">Spa (3)</option>
+    </select>
+    <label>📋 Status:</label>
+    <select id="statusFilter" onchange="applyFilters()">
+        <option value="all">All Status</option>
+        <option value="no_website">❌ No Website (Leads)</option>
+        <option value="has_website">✅ Has Website</option>
+    </select>
+    <label>🔎 Search:</label>
+    <input type="text" id="searchInput" placeholder="Search business..." oninput="applyFilters()">
+    <span class="filter-count" id="filterCount">Showing 19 of 19</span>
+</div>
+
+<div class="leads-grid" id="leadsGrid">
+    <div class="lead-card card-no" data-category="restaurant" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#1</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">The Waterfall Restaurant</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Restaurant</span>
+            <span class="lead-phone">📞 +91 70003 59623</span>
+            <span class="lead-address">📍 Near MITM College, Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">Chennai restaurant site flagged — no Indore site</div>
+    </div>
+    <div class="lead-card card-yes" data-category="restaurant" data-status="has_website">
+        <div class="card-header">
+            <span class="lead-num">#2</span>
+            <div><span class="badge badge-yes">✅ Has Website</span> </div>
+        </div>
+        <h3 class="lead-name">Little Monk (Monk's Nirvana)</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Restaurant</span>
+            <span class="lead-phone">📞 +91 76101 00570</span>
+            <span class="lead-address">📍 MR 10 Rd, Gram, Kumedi, Indore</span>
+        </div>
+        <div class="lead-url-section"><a href="https://littlemonk.co.in" target="_blank" class="lead-url">https://littlemonk.co.in</a></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 70%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:70%;background:var(--yellow);"></div></div>
+    </div>
+        <div class="lead-notes">Has site but weak SEO</div>
+    </div>
+    <div class="lead-card card-no" data-category="restaurant" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#3</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">The Eighteen</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Restaurant</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">Parked domain only</div>
+    </div>
+    <div class="lead-card card-yes" data-category="fashion" data-status="has_website">
+        <div class="card-header">
+            <span class="lead-num">#4</span>
+            <div><span class="badge badge-yes">✅ Has Website</span> </div>
+        </div>
+        <h3 class="lead-name">Atelier V</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Fashion</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><a href="https://atelier-v.com" target="_blank" class="lead-url">https://atelier-v.com</a></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">Has website, unclaimed Google Maps profile</div>
+    </div>
+    <div class="lead-card card-yes" data-category="restaurant" data-status="has_website">
+        <div class="card-header">
+            <span class="lead-num">#5</span>
+            <div><span class="badge badge-yes">✅ Has Website</span> </div>
+        </div>
+        <h3 class="lead-name">Indore Kitchen</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Restaurant</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><a href="https://indorekitchen.com" target="_blank" class="lead-url">https://indorekitchen.com</a></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 90%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:90%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">Marriott dining site, not linked from Maps</div>
+    </div>
+    <div class="lead-card card-no" data-category="restaurant" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#6</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">Alba Bistro</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Restaurant</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">albabistro.com = Lisbon, Portugal</div>
+    </div>
+    <div class="lead-card card-no" data-category="fitness" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#7</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">BullRun Fitness Club</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Fitness</span>
+            
+            <span class="lead-address">📍 MR 10 Road, Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">No website found</div>
+    </div>
+    <div class="lead-card card-no" data-category="fitness" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#8</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">Fitness Fuel Gym 2 Premium</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Fitness</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">No website found</div>
+    </div>
+    <div class="lead-card card-no" data-category="healthcare" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#9</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">Ekdant Multispeciality Dental</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Healthcare</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">Wix subdomain (known limitation)</div>
+    </div>
+    <div class="lead-card card-no" data-category="healthcare" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#10</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">Sunita's Braces & Dental</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Healthcare</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">No website found</div>
+    </div>
+    <div class="lead-card card-no" data-category="healthcare" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#11</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">Indore Eye Hospital</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Healthcare</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">No website found</div>
+    </div>
+    <div class="lead-card card-no" data-category="healthcare" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#12</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">Central Lab Indore</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Healthcare</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 91%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:91%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">Domain resolves but content unclear</div>
+    </div>
+    <div class="lead-card card-no" data-category="healthcare" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#13</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">Ideal Pathology</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Healthcare</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">No website found</div>
+    </div>
+    <div class="lead-card card-no" data-category="spa" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#14</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">The Qalm Spa and Salon</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Spa</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">No website found</div>
+    </div>
+    <div class="lead-card card-no" data-category="spa" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#15</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">Beyond Infinity Unisex Spa</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Spa</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">No website found</div>
+    </div>
+    <div class="lead-card card-no" data-category="spa" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#16</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">The Ark Spa And Salon</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Spa</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">No website found</div>
+    </div>
+    <div class="lead-card card-no" data-category="education" data-status="no_website">
+        <div class="card-header">
+            <span class="lead-num">#17</span>
+            <div><span class="badge badge-no">❌ No Website</span> 💰 <span class="opp-badge">LEAD</span></div>
+        </div>
+        <h3 class="lead-name">Gyanam Academy</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Education</span>
+            
+            <span class="lead-address">📍 Indore</span>
+        </div>
+        <div class="lead-url-section"><span class="no-url">No website found — lead opportunity!</span></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">Hyderabad sites detected — not Indore</div>
+    </div>
+    <div class="lead-card card-yes" data-category="hotel" data-status="has_website">
+        <div class="card-header">
+            <span class="lead-num">#18</span>
+            <div><span class="badge badge-yes">✅ Has Website</span> </div>
+        </div>
+        <h3 class="lead-name">Essentia Luxury Hotel</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Hotel</span>
+            <span class="lead-phone">📞 +91 88174 04615</span>
+            <span class="lead-address">📍 Near World Cup Square, Indore</span>
+        </div>
+        <div class="lead-url-section"><a href="https://essentiahotels.in" target="_blank" class="lead-url">https://essentiahotels.in</a></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 90%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:90%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">Strong online presence</div>
+    </div>
+    <div class="lead-card card-yes" data-category="hotel" data-status="has_website">
+        <div class="card-header">
+            <span class="lead-num">#19</span>
+            <div><span class="badge badge-yes">✅ Has Website</span> </div>
+        </div>
+        <h3 class="lead-name">Sayaji Hotel Indore</h3>
+        <div class="lead-meta">
+            <span class="lead-cat">🏷️ Hotel</span>
+            <span class="lead-phone">📞 +91 731 4006666</span>
+            <span class="lead-address">📍 Scheme No. 54, Vijay Nagar, Indore</span>
+        </div>
+        <div class="lead-url-section"><a href="https://sayajihotels.com" target="_blank" class="lead-url">https://sayajihotels.com</a></div>
+        
+    <div class="conf-bar">
+        <div class="conf-label">Confidence: 95%</div>
+        <div class="conf-track"><div class="conf-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+        <div class="lead-notes">Strong online presence</div>
+    </div></div>
+<div class="empty-state" id="emptyState">
+    <div style="font-size:48px;margin-bottom:16px">🔍</div>
+    <h3>No leads match your filters</h3>
+    <p style="color:#8b949e">Try adjusting your search or filter criteria</p>
+</div>
+
+</div>
+<script>
+function applyFilters() {
+    const cat = document.getElementById('catFilter').value.toLowerCase();
+    const status = document.getElementById('statusFilter').value;
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const cards = document.querySelectorAll('.lead-card');
+    let visible = 0;
+    cards.forEach(c => {
+        const cc = (c.dataset.category || '').toLowerCase();
+        const cs = c.dataset.status || '';
+        const nm = c.querySelector('.lead-name').textContent.toLowerCase();
+        const ok = (cat==='all'||cc.includes(cat)) && (status==='all'||cs===status) && (!search||nm.includes(search));
+        c.style.display = ok ? '' : 'none';
+        if (ok) visible++;
+    });
+    document.getElementById('filterCount').textContent = `Showing ${visible} of ${cards.length}`;
+    document.getElementById('emptyState').style.display = visible === 0 ? 'block' : 'none';
+}
+document.addEventListener('keydown', e => {
+    if (e.key === '/' && !['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)) {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+    }
+});
+</script>
+</body>
+</html>
