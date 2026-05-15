@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Pipeline — Indore</title>
+<style>
+:root { --bg:#0d1117; --bg2:#161b22; --bg3:#1c2333; --bd:#30363d; --tx:#e6edf3; --tx2:#8b949e; --grn:#3fb950; --red:#f85149; --ylw:#d29922; --blu:#58a6ff; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--tx); padding:20px; }
+.c { max-width:1400px; margin:0 auto; }
+
+.hdr { background:linear-gradient(135deg,#1a2332,#0d1117); border:1px solid var(--bd); border-radius:16px; padding:30px 40px; margin-bottom:24px; }
+.hdr h1 { font-size:28px; font-weight:700; }
+.hdr h1 span { background:linear-gradient(135deg,var(--blu),var(--grn)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hdr .sub { color:var(--tx2); font-size:14px; margin-top:4px; }
+.hdr .time { color:var(--tx2); font-size:13px; margin-top:8px; }
+
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:16px; margin-bottom:24px; }
+.stat { background:var(--bg2); border:1px solid var(--bd); border-radius:12px; padding:20px; text-align:center; }
+.stat .v { font-size:32px; font-weight:700; }
+.stat .l { color:var(--tx2); font-size:12px; text-transform:uppercase; letter-spacing:.5px; margin-top:6px; }
+.stat.tot .v { color:var(--blu); }
+.stat.lead .v { color:var(--red); }
+.stat.rev .v { color:var(--ylw); font-size:22px; }
+
+.charts { display:flex; gap:24px; margin-bottom:24px; flex-wrap:wrap; }
+.chart { background:var(--bg2); border:1px solid var(--bd); border-radius:12px; padding:24px; flex:1; min-width:280px; display:flex; align-items:center; gap:24px; }
+.donut { position:relative; width:130px; height:130px; flex-shrink:0; }
+.donut svg { transform:rotate(-90deg); }
+.dc { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
+.dc .n { font-size:32px; font-weight:700; }
+.dc .l { font-size:11px; color:var(--tx2); }
+
+.filt { background:var(--bg2); border:1px solid var(--bd); border-radius:12px; padding:16px 20px; margin-bottom:24px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.filt label { font-size:13px; color:var(--tx2); }
+.filt select,.filt input { background:var(--bg3); border:1px solid var(--bd); color:var(--tx); padding:8px 12px; border-radius:8px; font-size:13px; outline:none; }
+.filt select:focus,.filt input:focus { border-color:var(--blu); }
+.filt input { flex:1; min-width:200px; }
+.filt .cnt { font-size:13px; color:var(--tx2); margin-left:auto; }
+
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px; }
+.card { background:var(--bg2); border:1px solid var(--bd); border-radius:12px; padding:20px; border-left:3px solid var(--red); transition:transform .2s,box-shadow .2s; }
+.card:hover { transform:translateY(-2px); box-shadow:0 4px 20px rgba(0,0,0,.3); }
+.card-hdr { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.num { font-size:12px; color:var(--tx2); font-weight:600; }
+.badge { background:rgba(210,153,34,.15); color:var(--ylw); font-size:11px; padding:3px 10px; border-radius:20px; font-weight:700; }
+.card h3 { font-size:16px; font-weight:600; margin-bottom:8px; }
+.meta { display:flex; flex-direction:column; gap:4px; margin-bottom:10px; font-size:13px; color:var(--tx2); }
+.url-section { margin-bottom:10px; }
+.no-url { color:var(--red); font-size:13px; font-weight:600; }
+.conf { margin-bottom:10px; }
+.conf-lbl { font-size:11px; color:var(--tx2); margin-bottom:4px; }
+.conf-tr { height:4px; background:var(--bg3); border-radius:4px; overflow:hidden; }
+.conf-fill { height:100%; border-radius:4px; }
+.ld-notes { font-size:12px; color:var(--tx2); font-style:italic; }
+.empty { text-align:center; padding:80px 20px; color:var(--tx2); display:none; }
+@media(max-width:600px){ .hdr{padding:20px} .hdr h1{font-size:22px} .stats{grid-template-columns:repeat(2,1fr)} .grid{grid-template-columns:1fr} .chart{flex-direction:column;text-align:center} .filt{flex-direction:column} .filt input{min-width:auto;width:100%} }
+</style>
+</head>
+<body>
+<div class="c">
+
+<div class="hdr">
+    <h1>🔍 <span>Lead Gen Pipeline</span></h1>
+    <div class="sub">📍 Indore — Businesses WITHOUT Websites</div>
+    <div class="time">🕐 May 15, 2026 at 15:08</div>
+</div>
+
+<div class="stats">
+    <div class="stat tot"><div class="v">14</div><div class="l">Total Leads</div></div>
+    <div class="stat lead"><div class="v">14</div><div class="l">No Website (ALL)</div></div>
+    <div class="stat rev"><div class="v">₹210,000</div><div class="l">Est. Revenue Potential</div></div>
+</div>
+
+<div class="charts">
+    <div class="chart">
+        <div class="donut">
+            <svg width="130" height="130" viewBox="0 0 130 130">
+                <circle cx="65" cy="65" r="50" fill="none" stroke="#1c2333" stroke-width="16"/>
+                <circle cx="65" cy="65" r="50" fill="none" stroke="#f85149" stroke-width="16" stroke-dasharray="314" stroke-dashoffset="0" stroke-linecap="round"/>
+            </svg>
+            <div class="dc"><div class="n">14</div><div class="l">Leads</div></div>
+        </div>
+        <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">100% No Website</div>
+        <div style="color:var(--tx2);font-size:13px">All 14 businesses need a website</div></div>
+    </div>
+    <div class="chart">
+        <div style="flex:1">
+            <div style="font-size:14px;font-weight:600;margin-bottom:12px">📊 Categories (5)</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;min-width:90px;color:#8b949e">Healthcare</span>
+        <div style="flex:1;height:6px;background:#1c2333;border-radius:4px;overflow:hidden">
+            <div style="width:36%;height:100%;background:#58a6ff;border-radius:4px"></div>
+        </div>
+        <span style="font-size:12px;color:#e6edf3">5</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;min-width:90px;color:#8b949e">Restaurant</span>
+        <div style="flex:1;height:6px;background:#1c2333;border-radius:4px;overflow:hidden">
+            <div style="width:21%;height:100%;background:#58a6ff;border-radius:4px"></div>
+        </div>
+        <span style="font-size:12px;color:#e6edf3">3</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;min-width:90px;color:#8b949e">Spa</span>
+        <div style="flex:1;height:6px;background:#1c2333;border-radius:4px;overflow:hidden">
+            <div style="width:21%;height:100%;background:#58a6ff;border-radius:4px"></div>
+        </div>
+        <span style="font-size:12px;color:#e6edf3">3</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;min-width:90px;color:#8b949e">Fitness</span>
+        <div style="flex:1;height:6px;background:#1c2333;border-radius:4px;overflow:hidden">
+            <div style="width:14%;height:100%;background:#58a6ff;border-radius:4px"></div>
+        </div>
+        <span style="font-size:12px;color:#e6edf3">2</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;min-width:90px;color:#8b949e">Education</span>
+        <div style="flex:1;height:6px;background:#1c2333;border-radius:4px;overflow:hidden">
+            <div style="width:7%;height:100%;background:#58a6ff;border-radius:4px"></div>
+        </div>
+        <span style="font-size:12px;color:#e6edf3">1</span>
+    </div></div>
+        </div>
+    </div>
+</div>
+
+<div class="filt">
+    <label>🏷️ Category:</label>
+    <select id="catF" onchange="fltr()">
+        <option value="all">All Categories</option>
+        <option value="education">Education (1)</option><option value="fitness">Fitness (2)</option><option value="healthcare">Healthcare (5)</option><option value="restaurant">Restaurant (3)</option><option value="spa">Spa (3)</option>
+    </select>
+    <label>🔎 Search:</label>
+    <input type="text" id="src" placeholder="Search business..." oninput="fltr()">
+    <span class="cnt" id="cnt">Showing 14 of 14</span>
+</div>
+
+<div class="grid" id="grid">
+    <div class="card" data-cat="restaurant">
+        <div class="card-hdr">
+            <span class="num">#1</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>The Waterfall Restaurant</h3>
+        <div class="meta">
+            <span>🏷️ Restaurant</span>
+            <span class="ld-phone">📞 +91 70003 59623</span>
+            <span class="ld-addr">📍 Near MITM College, Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 95%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:95%;background:var(--green)"></div></div>
+        </div>
+        <div class="ld-notes">Chennai site flagged — no Indore website</div>
+    </div>
+    <div class="card" data-cat="restaurant">
+        <div class="card-hdr">
+            <span class="num">#2</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>The Eighteen</h3>
+        <div class="meta">
+            <span>🏷️ Restaurant</span>
+            
+            <span class="ld-addr">📍 Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 95%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:95%;background:var(--green)"></div></div>
+        </div>
+        <div class="ld-notes">Parked domain only</div>
+    </div>
+    <div class="card" data-cat="restaurant">
+        <div class="card-hdr">
+            <span class="num">#3</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>Alba Bistro</h3>
+        <div class="meta">
+            <span>🏷️ Restaurant</span>
+            
+            <span class="ld-addr">📍 Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 95%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:95%;background:var(--green)"></div></div>
+        </div>
+        <div class="ld-notes">albabistro.com = Lisbon, Portugal</div>
+    </div>
+    <div class="card" data-cat="fitness">
+        <div class="card-hdr">
+            <span class="num">#4</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>BullRun Fitness Club</h3>
+        <div class="meta">
+            <span>🏷️ Fitness</span>
+            
+            <span class="ld-addr">📍 MR 10 Road, Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 95%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:95%;background:var(--green)"></div></div>
+        </div>
+        
+    </div>
+    <div class="card" data-cat="fitness">
+        <div class="card-hdr">
+            <span class="num">#5</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>Fitness Fuel Gym 2 Premium</h3>
+        <div class="meta">
+            <span>🏷️ Fitness</span>
+            
+            <span class="ld-addr">📍 Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 95%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:95%;background:var(--green)"></div></div>
+        </div>
+        
+    </div>
+    <div class="card" data-cat="healthcare">
+        <div class="card-hdr">
+            <span class="num">#6</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>Ekdant Multispeciality Dental</h3>
+        <div class="meta">
+            <span>🏷️ Healthcare</span>
+            
+            <span class="ld-addr">📍 Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 95%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:95%;background:var(--green)"></div></div>
+        </div>
+        <div class="ld-notes">Wix subdomain only</div>
+    </div>
+    <div class="card" data-cat="healthcare">
+        <div class="card-hdr">
+            <span class="num">#7</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>Sunita's Braces & Dental</h3>
+        <div class="meta">
+            <span>🏷️ Healthcare</span>
+            
+            <span class="ld-addr">📍 Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 95%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:95%;background:var(--green)"></div></div>
+        </div>
+        
+    </div>
+    <div class="card" data-cat="healthcare">
+        <div class="card-hdr">
+            <span class="num">#8</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>Indore Eye Hospital</h3>
+        <div class="meta">
+            <span>🏷️ Healthcare</span>
+            
+            <span class="ld-addr">📍 Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 95%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:95%;background:var(--green)"></div></div>
+        </div>
+        
+    </div>
+    <div class="card" data-cat="healthcare">
+        <div class="card-hdr">
+            <span class="num">#9</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>Central Lab Indore</h3>
+        <div class="meta">
+            <span>🏷️ Healthcare</span>
+            
+            <span class="ld-addr">📍 Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 91%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:91%;background:var(--green)"></div></div>
+        </div>
+        <div class="ld-notes">Domain unclear</div>
+    </div>
+    <div class="card" data-cat="healthcare">
+        <div class="card-hdr">
+            <span class="num">#10</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>Ideal Pathology</h3>
+        <div class="meta">
+            <span>🏷️ Healthcare</span>
+            
+            <span class="ld-addr">📍 Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 95%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:95%;background:var(--green)"></div></div>
+        </div>
+        
+    </div>
+    <div class="card" data-cat="spa">
+        <div class="card-hdr">
+            <span class="num">#11</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>The Qalm Spa and Salon</h3>
+        <div class="meta">
+            <span>🏷️ Spa</span>
+            
+            <span class="ld-addr">📍 Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 95%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:95%;background:var(--green)"></div></div>
+        </div>
+        
+    </div>
+    <div class="card" data-cat="spa">
+        <div class="card-hdr">
+            <span class="num">#12</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>Beyond Infinity Unisex Spa</h3>
+        <div class="meta">
+            <span>🏷️ Spa</span>
+            
+            <span class="ld-addr">📍 Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 95%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:95%;background:var(--green)"></div></div>
+        </div>
+        
+    </div>
+    <div class="card" data-cat="spa">
+        <div class="card-hdr">
+            <span class="num">#13</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>The Ark Spa And Salon</h3>
+        <div class="meta">
+            <span>🏷️ Spa</span>
+            
+            <span class="ld-addr">📍 Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 95%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:95%;background:var(--green)"></div></div>
+        </div>
+        
+    </div>
+    <div class="card" data-cat="education">
+        <div class="card-hdr">
+            <span class="num">#14</span>
+            <span class="badge">💰 LEAD</span>
+        </div>
+        <h3>Gyanam Academy</h3>
+        <div class="meta">
+            <span>🏷️ Education</span>
+            
+            <span class="ld-addr">📍 Indore</span>
+        </div>
+        <div class="url-section"><span class="no-url">❌ No website — opportunity!</span></div>
+        <div class="conf">
+            <div class="conf-lbl">Confidence: 95%</div>
+            <div class="conf-tr"><div class="conf-fill" style="width:95%;background:var(--green)"></div></div>
+        </div>
+        <div class="ld-notes">Hyderabad sites — not Indore</div>
+    </div></div>
+<div class="empty" id="emp">
+    <div style="font-size:48px;margin-bottom:16px">🔍</div>
+    <h3>No results</h3>
+    <p style="color:var(--tx2)">Try different filters</p>
+</div>
+
+</div>
+<script>
+function fltr() {
+    const cat = document.getElementById('catF').value.toLowerCase();
+    const s = document.getElementById('src').value.toLowerCase();
+    const cs = document.querySelectorAll('.card');
+    let v = 0;
+    cs.forEach(c => {
+        const ccat = (c.dataset.cat||'').toLowerCase();
+        const nm = c.querySelector('h3').textContent.toLowerCase();
+        const ok = (cat==='all'||ccat.includes(cat)) && (!s||nm.includes(s));
+        c.style.display = ok ? '' : 'none';
+        if(ok) v++;
+    });
+    document.getElementById('cnt').textContent = `Showing ${v} of ${cs.length}`;
+    document.getElementById('emp').style.display = v===0 ? 'block' : 'none';
+}
+document.addEventListener('keydown', e => {
+    if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)) { e.preventDefault(); document.getElementById('src').focus(); }
+});
+</script>
+</body>
+</html>
